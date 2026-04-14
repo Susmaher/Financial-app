@@ -59,17 +59,17 @@ func GetTransaction(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	sortBy := r.URL.Query().Get("sortBy")
+
+	category := r.URL.Query().Get("category")
+
 	userID := r.Context().Value(middleware.UserIdKey).(int)
 
-	id, name, avatar, err := db.GetProfile(userID)
+	transactions, err := db.GetTransaction(userID, sortBy, category)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusNotFound)
 		return
 	}
 
-	json.NewEncoder(w).Encode(map[string]any{
-		"id":     id,
-		"name":   name,
-		"avatar": avatar,
-	})
+	json.NewEncoder(w).Encode(transactions)
 }
