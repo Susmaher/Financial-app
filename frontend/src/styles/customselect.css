@@ -1,7 +1,6 @@
 .custom-select-container {
     position: relative;
     display: grid;
-    width: max-content;
     min-width: 80px;
     max-width: 100%;
     grid-template-areas: "select";
@@ -21,7 +20,7 @@
     width: 100%;
     padding: 12px 12px;
     border: 1px solid var(--beige-500);
-    border-radius: 0.25rem;
+    border-radius: 8px;
     background-color: white;
     cursor: pointer;
     grid-area: select;
@@ -73,7 +72,6 @@
 
 .custom-select-wrapper {
     display: flex;
-    gap: 8px;
     text-wrap: nowrap;
     align-items: center;
     width: fit-content;

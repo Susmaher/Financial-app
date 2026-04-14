@@ -1,18 +1,35 @@
 import type { JSX } from "react";
+import { createPortal } from "react-dom";
 
 type Props = {
     title: string;
-    type?: string;
+    isModalOpen: boolean;
+    onClose: () => void;
+    form?: JSX.Element;
     description?: string;
 };
 
-export function Modal({ title, description }: Props): JSX.Element {
-    return (
+export function Modal({
+    title,
+    description,
+    form,
+    isModalOpen,
+    onClose,
+}: Props): JSX.Element {
+    if (!isModalOpen) return <></>;
+
+    return createPortal(
         <div
             style={{
-                height: "100vh",
+                position: "fixed",
+                top: 0,
+                left: 0,
+                bottom: 0,
+                right: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 backgroundColor: "rgba(0, 0, 0, 0.5)",
-                alignContent: "center",
             }}
         >
             <div
@@ -23,7 +40,6 @@ export function Modal({ title, description }: Props): JSX.Element {
                     display: "flex",
                     flexDirection: "column",
                     gap: "20px",
-                    justifySelf: "center",
                     backgroundColor: "var(--white)",
                 }}
             >
@@ -36,11 +52,15 @@ export function Modal({ title, description }: Props): JSX.Element {
                             width: "32px",
                             height: "32px",
                             marginLeft: "auto",
+                            cursor: "pointer",
                         }}
+                        onClick={onClose}
                     />
                 </div>
                 <p className="text-preset-4">{description}</p>
+                {form}
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 }

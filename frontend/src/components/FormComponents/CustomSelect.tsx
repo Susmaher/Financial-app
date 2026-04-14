@@ -7,6 +7,7 @@ type Props = {
     onChange: (value: string) => void;
     color?: boolean;
     title?: string;
+    isInModal?: boolean;
 };
 
 export function CustomSelect({
@@ -15,6 +16,7 @@ export function CustomSelect({
     title,
     value,
     onChange,
+    isInModal,
 }: Props): JSX.Element {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -24,7 +26,15 @@ export function CustomSelect({
     };
 
     return (
-        <div className="custom-select-wrapper">
+        <div
+            className="custom-select-wrapper"
+            style={{
+                flexDirection: isInModal ? "column" : "row",
+                alignItems: isInModal ? "flex-start" : "center",
+                width: isInModal ? "100%" : "max-content",
+                gap: isInModal ? "4px" : "8px",
+            }}
+        >
             {title && (
                 <label className="text-preset-5-bold custom-select-title">
                     {title}
@@ -33,6 +43,7 @@ export function CustomSelect({
             <div
                 onClick={() => setIsOpen(!isOpen)}
                 className="custom-select-container"
+                style={{ width: isInModal ? "100%" : "max-content" }}
             >
                 <ClickOutside onClick={() => setIsOpen(false)}>
                     <span
@@ -42,7 +53,10 @@ export function CustomSelect({
                             a.length > b.length ? a : b,
                         )}
                     </span>
-                    <button className="custom-select-button text-preset-4">
+                    <button
+                        type="button"
+                        className="custom-select-button text-preset-4"
+                    >
                         {color && (
                             <span
                                 className="custom-select-color-dot"
@@ -66,6 +80,7 @@ export function CustomSelect({
                         className={`custom-select-option-list ${
                             isOpen ? "custom-select-option-list-open" : ""
                         }`}
+                        style={{ zIndex: 10 }}
                     >
                         {options.map((element, id) => {
                             return (

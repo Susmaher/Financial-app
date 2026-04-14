@@ -1,17 +1,12 @@
-import type { signInRequest } from "../types/auth";
 import type { createTransactionRequest } from "../types/transactions";
 import api from "./api";
 
 export async function createTransaction(request: createTransactionRequest) {
-    const response = await api.post("/register", request);
+    const response = await api.post("/transaction/create", request);
     return response.data;
 }
 
-export async function signIn(request: signInRequest) {
-    const response = await api.post("/login", request);
+export async function getTransactions() {
+    const response = await api.get("/transaction/get");
     return response.data;
-}
-
-export async function signOut() {
-    await api.post("/logout");
 }

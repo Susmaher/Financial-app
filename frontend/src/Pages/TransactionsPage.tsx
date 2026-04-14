@@ -1,13 +1,11 @@
-import { useState, type JSX } from "react";
+import { type JSX } from "react";
 import Title from "../components/Title";
 import { InputFieldTop } from "../components/TransactionComponents/InputFieldTop";
-import { CustomSelect } from "../components/FormComponents/CustomSelect";
 import { ContentTable } from "../components/TransactionComponents/ContentTable";
+import { useModal } from "../hooks/useModal";
 
 export default function TransactionsPage(): JSX.Element {
-    const [category, setCategory] = useState<string>("Entertainment");
-    const [sortBy, setSortBy] = useState<string>("Latest");
-    const [color, setColor] = useState<string>("Green");
+    const { openModal } = useModal();
 
     return (
         <main
@@ -30,6 +28,7 @@ export default function TransactionsPage(): JSX.Element {
                         width: "fit-content",
                         padding: "12px",
                     }}
+                    onClick={() => openModal("create-transaction")}
                 >
                     + New Transaction
                 </button>
@@ -41,38 +40,13 @@ export default function TransactionsPage(): JSX.Element {
                     height: "100%",
                     borderRadius: "12px",
                     backgroundColor: "var(--white)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "24px",
                 }}
             >
-                <InputFieldTop
-                    categoryValue={category}
-                    setCategoryValue={setCategory}
-                    sortByValue={sortBy}
-                    setSortByValue={setSortBy}
-                />
+                <InputFieldTop />
                 <ContentTable />
-                <CustomSelect
-                    title="Category"
-                    options={[
-                        "Green",
-                        "Yellow",
-                        "Cyan",
-                        "Navy",
-                        "Red",
-                        "Purple",
-                        "Purple-light",
-                        "Turquoise",
-                        "Brown",
-                        "Magenta",
-                        "Blue",
-                        "Navy-grey",
-                        "Army-green",
-                        "Gold",
-                        "Orange",
-                    ]}
-                    value={color}
-                    onChange={setColor}
-                    color={true}
-                />
             </div>
         </main>
     );

@@ -14,11 +14,21 @@ export const Field = forwardRef<HTMLInputElement, Props>(function Field(
     const [isHidden, setIsHidden] = useState<boolean>(true);
 
     return (
-        <div>
+        <div
+            style={{
+                display: "flex",
+                flexDirection: type == "checkbox" ? "row-reverse" : "column",
+                gap: "4px",
+                alignItems: type == "checkbox" ? "center" : undefined,
+                justifyContent: type == "checkbox" ? "flex-end" : undefined,
+            }}
+        >
             {title && (
                 <label
                     className="text-preset-5-bold"
-                    style={{ color: "var(--grey-500)" }}
+                    style={{
+                        color: "var(--grey-500)",
+                    }}
                 >
                     {title}
                 </label>

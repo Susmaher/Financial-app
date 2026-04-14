@@ -2,7 +2,7 @@ import { useState, type JSX } from "react";
 import { SignInForm } from "../components/SignIn/SignInForm";
 import { DesktopImage } from "../components/SignIn/DesktopImage";
 import { SignUpForm } from "../components/SignIn/SignUpForm";
-import { useView } from "../context/UseView";
+import { useView } from "../context/ViewCtx/UseView";
 import { SmallScreenImage } from "../components/SignIn/SmallScreenImage";
 
 export default function SignInPage(): JSX.Element {

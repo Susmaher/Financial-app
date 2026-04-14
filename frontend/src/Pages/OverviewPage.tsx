@@ -1,7 +1,9 @@
-import type { JSX } from "react";
+import { useState, type JSX } from "react";
 import Title from "../components/Title";
+import { CustomSelect } from "../components/FormComponents/CustomSelect";
 
 export default function OverviewPage(): JSX.Element {
+    const [color, setColor] = useState<string>("Green");
     return (
         <>
             <Title titleName="Overview" />
@@ -22,6 +24,29 @@ export default function OverviewPage(): JSX.Element {
                 Recurring Bills See Details
                 {/* <!-- Add recurring bills data --> */}
             </p>
+            <CustomSelect
+                title="Category"
+                options={[
+                    "Green",
+                    "Yellow",
+                    "Cyan",
+                    "Navy",
+                    "Red",
+                    "Purple",
+                    "Purple-light",
+                    "Turquoise",
+                    "Brown",
+                    "Magenta",
+                    "Blue",
+                    "Navy-grey",
+                    "Army-green",
+                    "Gold",
+                    "Orange",
+                ]}
+                value={color}
+                onChange={setColor}
+                color={true}
+            />
         </>
     );
 }

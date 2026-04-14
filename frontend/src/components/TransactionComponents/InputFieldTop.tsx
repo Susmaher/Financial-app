@@ -2,26 +2,13 @@ import { type JSX } from "react";
 import { Field } from "../FormComponents/Field";
 import { CustomSelect } from "../FormComponents/CustomSelect";
 import "../../styles/inputFieldTop.css";
+import useTransactionFilter from "../../context/TransactionCtx/useTransaction";
 
-type Props = {
-    categoryValue: string;
-    setCategoryValue: (element: string) => void;
-    sortByValue: string;
-    setSortByValue: (element: string) => void;
-};
-
-export function InputFieldTop({
-    categoryValue,
-    setCategoryValue,
-    sortByValue,
-    setSortByValue,
-}: Props): JSX.Element {
-    const handleCategory = (element: string) => {
-        setCategoryValue(element);
-    };
-    const handleSortBy = (element: string) => {
-        setSortByValue(element);
-    };
+export function InputFieldTop(): JSX.Element {
+    const category = useTransactionFilter((state) => state.category);
+    const setCategory = useTransactionFilter((state) => state.setCategory);
+    const sortBy = useTransactionFilter((state) => state.sortBy);
+    const setSortBy = useTransactionFilter((state) => state.setSortBy);
 
     return (
         <div className="input-field-top-container">
@@ -46,12 +33,14 @@ export function InputFieldTop({
                         "Highest",
                         "Lowest",
                     ]}
-                    value={sortByValue}
-                    onChange={handleSortBy}
+                    value={sortBy}
+                    onChange={setSortBy}
                 />
                 <CustomSelect
                     title="Category"
                     options={[
+                        "All Transactions",
+                        "Income",
                         "Entertainment",
                         "Bills",
                         "Groceries",
@@ -63,8 +52,8 @@ export function InputFieldTop({
                         "Shopping",
                         "General",
                     ]}
-                    value={categoryValue}
-                    onChange={handleCategory}
+                    value={category}
+                    onChange={setCategory}
                 />
             </div>
         </div>

@@ -1,7 +1,16 @@
 export interface createTransactionRequest {
     name: string;
-    category: string;
-    date: string;
-    amount: Float64Array;
+    transactionCategory: string;
+    date: Date;
+    amount: number;
+    recurring: boolean;
+}
+
+export interface getTransactionRequest {
+    id: number;
+    name: string;
+    transactionCategory: string;
+    date: Date;
+    amount: number;
     recurring: boolean;
 }

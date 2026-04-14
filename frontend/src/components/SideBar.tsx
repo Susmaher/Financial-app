@@ -6,7 +6,7 @@ import BudgetsIcon from "../assets/icon-nav-budgets.svg?react";
 import PotsIcon from "../assets/icon-nav-pots.svg?react";
 import RecurringIcon from "../assets/icon-nav-recurring-bills.svg?react";
 import MinimizeIcon from "../assets/icon-minimize-menu.svg?react";
-import { useView } from "../context/UseView";
+import { useView } from "../context/ViewCtx/UseView";
 
 const Menus = [
     { title: "Overview", src: "Overview", icon: OverviewIcon },
