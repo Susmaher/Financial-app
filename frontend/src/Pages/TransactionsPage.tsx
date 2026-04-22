@@ -1,6 +1,5 @@
 import { type JSX } from "react";
 import Title from "../components/Title";
-import { InputFieldTop } from "../components/TransactionComponents/InputFieldTop";
 import { ContentTable } from "../components/TransactionComponents/ContentTable";
 import { useModal } from "../hooks/useModal";
 
@@ -19,9 +18,7 @@ export default function TransactionsPage(): JSX.Element {
         >
             <Title titleName="Transactions" />
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <h1 className="text-preset-1" style={{}}>
-                    Transactions
-                </h1>
+                <h1 className="text-preset-1">Transactions</h1>
                 <button
                     className="button-primary"
                     style={{
@@ -33,21 +30,7 @@ export default function TransactionsPage(): JSX.Element {
                     + New Transaction
                 </button>
             </div>
-            <div
-                style={{
-                    padding: "32px",
-                    width: "100%",
-                    height: "100%",
-                    borderRadius: "12px",
-                    backgroundColor: "var(--white)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "24px",
-                }}
-            >
-                <InputFieldTop />
-                <ContentTable />
-            </div>
+            <ContentTable />
         </main>
     );
 }

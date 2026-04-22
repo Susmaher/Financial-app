@@ -1,7 +1,7 @@
 import { type JSX } from "react";
 import { Field } from "../FormComponents/Field";
 import { CustomSelect } from "../FormComponents/CustomSelect";
-import "../../styles/inputFieldTop.css";
+import "../../styles/transactionPage/inputFieldTop.css";
 import useTransactionFilter from "../../context/TransactionCtx/useTransaction";
 
 export function InputFieldTop(): JSX.Element {

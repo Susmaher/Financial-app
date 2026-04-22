@@ -1,6 +1,8 @@
 package db
 
-import "fmt"
+import (
+	"database/sql"
+)
 
 type GetTransactionResponse struct {
 	Id                  int     `json:"id"`
@@ -19,52 +21,71 @@ func CreateTransaction(userID int, name string, transactionCategory string, date
 	return err
 }
 
-func GetTransaction(userID int, sortBy string, category string) ([]GetTransactionResponse, error) {
+func EditTransaction(userID int, id int, name string, transactionCategory string, date string, amount float64, recurring bool) error {
+	_, err := DB.Exec(`UPDATE transactions SET name = $3, "transactionCategory"= $4, date=$5, amount=$6, recurring=$7 WHERE "userId" = $1 AND id = $2`,userID, id, name,transactionCategory,date,amount,recurring)
+	
+	return err
+}
 
-	orderClause := "ORDER BY date DESC"
+func DeleteTransaction(userID int, id int) error {
+	_, err := DB.Exec(`DELETE FROM transactions WHERE "userId"=$1 AND id=$2`,userID, id)
+	
+	return err
+}
+
+func GetTransaction(userID int, sortBy string, category string, page int, pagesize int) ([]GetTransactionResponse, error) {
+
+	//sort
+	orderClause := ""
 	switch sortBy {
 	case "Oldest":
-		orderClause = "ORDER BY date ASC"
-	case "A+to+Z":
-		orderClause = "ORDER BY name DESC"
-	case "Z+to+A":
-		orderClause = "ORDER BY name ASC"
+		orderClause += "ORDER BY date ASC, id DESC "
+	case "A to Z":
+		orderClause += "ORDER BY name ASC, date DESC, id DESC "
+	case "Z to A":
+		orderClause += "ORDER BY name DESC, date DESC, id DESC "
 	case "Highest":
-		orderClause = "ORDER BY amount DESC"
+		orderClause += "ORDER BY amount DESC, date DESC, id DESC "
 	case "Lowest":
-		orderClause = "ORDER BY amount ASC"
+		orderClause += "ORDER BY amount ASC, date DESC, id DESC "
+	default: 
+		orderClause += "ORDER BY date DESC, id DESC "
 	}
 
-	categoryClause := ""
-	switch category {
-	case "Entertainment":
-		categoryClause = `AND "transactionCategory" = 'Entertainment'`
-	case "Bills":
-		categoryClause = `AND "transactionCategory" = 'Bills'`
-	case "Groceries":
-		categoryClause = `AND "transactionCategory" = 'Groceries'`
-	case "Dining+Out":
-		categoryClause = `AND "transactionCategory" = 'Dining Out'`
-	case "Transportation":
-		categoryClause = `AND "transactionCategory" = 'Transportation'`
-	case "Personal+Care":
-		categoryClause = `AND "transactionCategory" = 'Personal Care'`
-	case "Education":
-		categoryClause = `AND "transactionCategory" = 'Education'`
-	case "Lifestyle":
-		categoryClause = `AND "transactionCategory" = 'Lifestyle'`
-	case "Shopping":
-		categoryClause = `AND "transactionCategory" = 'Shopping'`
-	case "General":
-		categoryClause = `AND "transactionCategory" = 'General'`
-	}
+	//filter
+	dbCategory, ok := mapCategory(category)
 
-	query := fmt.Sprintf(`SELECT id, name, "transactionCategory", date, amount, recurring FROM transactions WHERE "userId" = $1 %s %s`, categoryClause, orderClause)
+	//pagination
+	pagination := "LIMIT $2 OFFSET $3"
+	firstRecord := (page-1)*pagesize
+	
+	var err error
+	var rows *sql.Rows
 
-	rows, err := DB.Query(
+	query := `SELECT id, name, "transactionCategory", date, amount, recurring FROM transactions WHERE "userId" = $1 `
+
+	if ok {
+		query += `AND "transactionCategory" = $4 `
+		query += orderClause
+		query += pagination
+		rows, err = DB.Query(
 		query,
 		userID,
+		pagesize,
+		firstRecord,
+		dbCategory,
+		)
+	} else {
+		query += orderClause
+		query += pagination
+		rows, err = DB.Query(
+		query,
+		userID,
+		pagesize,
+		firstRecord,
 	)
+	}
+	
 	if err != nil {
 		return nil, err
 	}
@@ -85,4 +106,42 @@ func GetTransaction(userID int, sortBy string, category string) ([]GetTransactio
 	}
 
 	return transactions, nil
+}
+
+func GetTotalTransactionCount(userID int, category string) (int, error){
+	dbCategory, ok := mapCategory(category)
+
+	query := `SELECT COUNT(*) FROM transactions WHERE "userId" = $1`
+
+	var err error
+	var count int
+
+	if ok {
+		query += ` AND "transactionCategory" = $2`
+		err = DB.QueryRow(query, userID, dbCategory).Scan(&count)
+	} else {
+		err = DB.QueryRow(query, userID).Scan(&count)
+	}
+
+	return count, err
+}
+
+func mapCategory(category string) (string, bool){
+	m:=map[string]string{
+		"Income": "Income",
+		"Entertainment": "Entertainment",
+		"Bills": "Bills",
+		"Groceries": "Groceries",
+		"Dining Out": "Dining Out",
+		"Transportation": "Transportation",
+		"Personal Care": "Personal Care",
+		"Education": "Education",
+		"Lifestyle": "Lifestyle",
+		"Shopping": "Shopping",
+		"General": "General",
+	}
+
+	dbCategory, ok := m[category]
+	
+	return dbCategory, ok
 }

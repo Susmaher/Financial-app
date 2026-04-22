@@ -46,6 +46,7 @@ export function CreateTransaction(): JSX.Element {
         mutationFn: createTransaction,
         onSuccess: async () => {
             reset();
+            alert("Success");
             queryClient.invalidateQueries({ queryKey: ["transactions"] });
         },
         onError: (err) => {
@@ -65,7 +66,6 @@ export function CreateTransaction(): JSX.Element {
 
     async function onSubmit(request: createTransactionRequest) {
         CreateTransactionMutation.mutate(request);
-        alert("Success");
         closeModal();
     }
 
