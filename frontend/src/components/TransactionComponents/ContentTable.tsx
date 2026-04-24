@@ -7,7 +7,7 @@ import api from "../../api/api";
 import "../../styles/transactionPage/contentTable.css";
 import { InputFieldTop } from "./InputFieldTop";
 import { useModal } from "../../hooks/useModal";
-import type { getTransactionRequest } from "../../types/transactions";
+import type { getTransactionResponse } from "../../types/transactions";
 
 export function ContentTable(): JSX.Element {
     const sortBy = useTransactionFilter((state) => state.sortBy);
@@ -16,21 +16,30 @@ export function ContentTable(): JSX.Element {
     const [totalPageCount, setTotalPageCount] = useState<number>(1);
     const pageSize = 10;
 
+    const name = useTransactionFilter((state) => state.name);
+
+    useEffect(() => {
+        setPage(1);
+    }, [category, sortBy, name]);
+
     const { data, isLoading, isError, error } = GetAllTransactions(
         category,
         sortBy,
         page,
         pageSize,
+        name ?? undefined,
     );
 
     useEffect(() => {
         async function GetTotalCount() {
-            const response = await api.get("/transaction/getCount");
+            const response = await api.get("/transaction/getCount", {
+                params: { category, name: name || undefined },
+            });
             //console.log(Math.ceil(response.data / 10));
             setTotalPageCount(Math.ceil(response.data / 10));
         }
         GetTotalCount();
-    }, [category]);
+    }, [category, name]);
 
     const Pagination = (totalPages: number) => {
         return (
@@ -79,8 +88,8 @@ export function ContentTable(): JSX.Element {
 
     const { openModal } = useModal();
 
-    const handleNameClick = (transaction: getTransactionRequest) => {
-        openModal("view-transaction-details", transaction);
+    const handleNameClick = (transaction: getTransactionResponse) => {
+        openModal("detailed-transaction", transaction);
     };
 
     return (
@@ -159,9 +168,11 @@ export function ContentTable(): JSX.Element {
                     )}
                 </div>
             </div>
-            <div className="transaction-pagination-shell">
-                <div>{Pagination(totalPageCount)}</div>
-            </div>
+            {totalPageCount != 1 && (
+                <div className="transaction-pagination-shell">
+                    <div>{Pagination(totalPageCount)}</div>
+                </div>
+            )}
         </div>
     );
 }

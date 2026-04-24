@@ -33,7 +33,7 @@ func DeleteTransaction(userID int, id int) error {
 	return err
 }
 
-func GetTransaction(userID int, sortBy string, category string, page int, pagesize int) ([]GetTransactionResponse, error) {
+func GetTransaction(userID int, sortBy string, category string, page int, pagesize int, name string) ([]GetTransactionResponse, error) {
 
 	//sort
 	orderClause := ""
@@ -64,8 +64,10 @@ func GetTransaction(userID int, sortBy string, category string, page int, pagesi
 
 	query := `SELECT id, name, "transactionCategory", date, amount, recurring FROM transactions WHERE "userId" = $1 `
 
+	term := "%" + name + "%"
+
 	if ok {
-		query += `AND "transactionCategory" = $4 `
+		query += `AND "transactionCategory" = $4 AND name ILIKE $5 `
 		query += orderClause
 		query += pagination
 		rows, err = DB.Query(
@@ -74,8 +76,10 @@ func GetTransaction(userID int, sortBy string, category string, page int, pagesi
 		pagesize,
 		firstRecord,
 		dbCategory,
+		term,
 		)
 	} else {
+		query += `AND name ILIKE $4 `
 		query += orderClause
 		query += pagination
 		rows, err = DB.Query(
@@ -83,6 +87,7 @@ func GetTransaction(userID int, sortBy string, category string, page int, pagesi
 		userID,
 		pagesize,
 		firstRecord,
+		term,
 	)
 	}
 	
@@ -108,7 +113,7 @@ func GetTransaction(userID int, sortBy string, category string, page int, pagesi
 	return transactions, nil
 }
 
-func GetTotalTransactionCount(userID int, category string) (int, error){
+func GetTotalTransactionCount(userID int, category string, name string) (int, error){
 	dbCategory, ok := mapCategory(category)
 
 	query := `SELECT COUNT(*) FROM transactions WHERE "userId" = $1`
@@ -116,11 +121,14 @@ func GetTotalTransactionCount(userID int, category string) (int, error){
 	var err error
 	var count int
 
+	term := "%" + name + "%"
+
 	if ok {
-		query += ` AND "transactionCategory" = $2`
-		err = DB.QueryRow(query, userID, dbCategory).Scan(&count)
+		query += ` AND "transactionCategory" = $2 AND name ILIKE $3 `
+		err = DB.QueryRow(query, userID, dbCategory, term).Scan(&count)
 	} else {
-		err = DB.QueryRow(query, userID).Scan(&count)
+		query += ` AND name ILIKE $2 `
+		err = DB.QueryRow(query, userID, term).Scan(&count)
 	}
 
 	return count, err

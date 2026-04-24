@@ -7,7 +7,7 @@ import { editTransaction } from "../../api/transaction";
 import { AxiosError } from "axios";
 import type {
     editTransactionRequest,
-    getTransactionRequest,
+    getTransactionResponse,
 } from "../../types/transactions";
 import { Field } from "../FormComponents/Field";
 import { CustomSelect } from "../FormComponents/CustomSelect";
@@ -25,10 +25,10 @@ const editTransactionShema = z.object({
 type editTransactionValues = z.infer<typeof editTransactionShema>;
 
 export function EditTransaction(
-    transaction: getTransactionRequest,
+    transaction: getTransactionResponse,
 ): JSX.Element {
     const [error, setError] = useState<string | null>(null);
-    const { closeModal } = useModal();
+    const { closeModal, setModalMode } = useModal();
     const queryClient = useQueryClient();
 
     const {
@@ -43,7 +43,7 @@ export function EditTransaction(
             name: transaction.name,
             transactionCategory: transaction.transactionCategory,
             recurring: transaction.recurring,
-            date: transaction.date,
+            date: new Date(transaction.date),
             amount: transaction.amount,
         },
     });
@@ -163,11 +163,20 @@ export function EditTransaction(
                 {...register("recurring")}
             />
             {error && <ErrorMessage message={error} />}
-            <input
-                type="submit"
-                value="Add Transaction"
-                className="button-primary"
-            />
+            <div style={{ display: "flex", gap: "30%" }}>
+                <input
+                    type="submit"
+                    value="Save changes"
+                    className="button-primary"
+                />
+                <button
+                    type="button"
+                    className="button-secondary"
+                    onClick={() => setModalMode("view")}
+                >
+                    Go back
+                </button>
+            </div>
         </form>
     );
 }

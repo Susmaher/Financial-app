@@ -108,18 +108,45 @@
     display: flex;
 }
 
-.button-primary {
+.button-primary,
+.button-secondary,
+.button-destroy {
     width: 100%;
     padding: 16px;
-    background-color: var(--grey-900);
     border-radius: 8px;
+    transition: 100ms ease-in-out;
+}
+
+.button-primary {
+    background-color: var(--grey-900);
     border: 1px solid #d2d2d2;
     color: var(--white);
-    transition: 100ms ease-in-out;
 }
 
 .button-primary:hover {
     background-color: var(--grey-500);
+    transition: 100ms ease-in-out;
+}
+
+.button-secondary {
+    background-color: var(--beige-100);
+    border: 1px solid #d2d2d2;
+    color: var(--grey-900);
+}
+
+.button-secondary:hover {
+    background-color: var(--white);
+    transition: 100ms ease-in-out;
+}
+
+.button-destroy {
+    background-color: var(--red);
+    border: none;
+    color: var(--white);
+}
+
+.button-destroy:hover {
+    opacity: 0.8;
     transition: 100ms ease-in-out;
 }
 

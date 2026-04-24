@@ -143,6 +143,8 @@ func GetTransaction(w http.ResponseWriter, r *http.Request) {
 	
 	pageSizeStr := r.URL.Query().Get("pageSize")
 
+	name := r.URL.Query().Get("name")
+
 	if pageStr == "" {
         pageStr = "1"
     }
@@ -163,7 +165,7 @@ func GetTransaction(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	
-	transactions, err := db.GetTransaction(userID, sortBy, category, page, pageSize)
+	transactions, err := db.GetTransaction(userID, sortBy, category, page, pageSize, name)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusNotFound)
 		return
@@ -182,7 +184,9 @@ func GetTotalTransactionCount(w http.ResponseWriter, r *http.Request){
 
 	userID := r.Context().Value(middleware.UserIdKey).(int)
 
-	count, err := db.GetTotalTransactionCount(userID, category)
+	name := r.URL.Query().Get("name")
+
+	count, err := db.GetTotalTransactionCount(userID, category, name)
 	if err!=nil{
 		http.Error(w, err.Error(), http.StatusNotFound)
 		return

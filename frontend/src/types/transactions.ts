@@ -15,7 +15,7 @@ export interface editTransactionRequest {
     recurring: boolean;
 }
 
-export interface getTransactionRequest {
+export interface getTransactionResponse {
     id: number;
     name: string;
     transactionCategory: string;

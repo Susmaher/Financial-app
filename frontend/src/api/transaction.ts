@@ -14,7 +14,9 @@ export async function editTransaction(request: editTransactionRequest) {
     return response.data;
 }
 
-export async function getTransactions() {
-    const response = await api.get("/transaction/get");
+export async function deleteTransaction(id: number) {
+    const response = await api.delete("/transaction/delete", {
+        params: { id },
+    });
     return response.data;
 }

@@ -17,7 +17,7 @@ func main() {
 	http.HandleFunc("/logout", middleware.CORS(middleware.RequireAuth(handlers.Logout)))
 	http.HandleFunc("/transaction/create", middleware.CORS(middleware.RequireAuth(handlers.CreateTransaction)))
 	http.HandleFunc("/transaction/edit", middleware.CORS(middleware.RequireAuth(handlers.EditTransaction)))
-	http.HandleFunc("/transaction/delete/", middleware.CORS(middleware.RequireAuth(handlers.DeleteTransaction)))
+	http.HandleFunc("/transaction/delete", middleware.CORS(middleware.RequireAuth(handlers.DeleteTransaction)))
 	http.HandleFunc("/transaction/get", middleware.CORS(middleware.RequireAuth(handlers.GetTransaction)))
 	http.HandleFunc("/transaction/getCount", middleware.CORS(middleware.RequireAuth(handlers.GetTotalTransactionCount)))
 	http.HandleFunc("/profile/me", middleware.CORS(middleware.RequireAuth(handlers.GetProfile)))

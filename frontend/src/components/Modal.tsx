@@ -34,6 +34,7 @@ export function Modal({
         >
             <div
                 style={{
+                    maxWidth: "100vw",
                     width: "560px",
                     padding: "32px",
                     borderRadius: "12px",
@@ -44,7 +45,14 @@ export function Modal({
                 }}
             >
                 <div style={{ display: "flex", alignItems: "center" }}>
-                    <h1 className="text-preset-1">{title}</h1>
+                    <h1
+                        className="text-preset-1"
+                        style={{
+                            wordBreak: "break-word",
+                        }}
+                    >
+                        {title}
+                    </h1>
                     <img
                         src="./assets/images/icon-close-modal.svg"
                         alt=""
@@ -57,7 +65,14 @@ export function Modal({
                         onClick={onClose}
                     />
                 </div>
-                <p className="text-preset-4">{description}</p>
+                {description && (
+                    <p
+                        className="text-preset-4"
+                        style={{ color: "var(--grey-500)" }}
+                    >
+                        {description}
+                    </p>
+                )}
                 {form}
             </div>
         </div>,

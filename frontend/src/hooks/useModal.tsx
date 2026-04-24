@@ -1,13 +1,14 @@
 import { create } from "zustand";
-import type { getTransactionRequest } from "../types/transactions";
+import type { getTransactionResponse } from "../types/transactions";
+import type { ModalMode } from "../types/modal";
 
 interface ModalState {
     modalName: string | null;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     modalData: any | null;
-    modalMode: "view" | "edit" | null;
-    setModalMode: (mode: "view" | "edit" | null) => void;
-    openModal: (name: string, data?: getTransactionRequest | null) => void;
+    modalMode: ModalMode;
+    setModalMode: (mode: ModalMode) => void;
+    openModal: (name: string, data?: getTransactionResponse | null) => void;
     closeModal: () => void;
 }
 

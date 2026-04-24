@@ -1,15 +1,17 @@
 import { useModal } from "../../hooks/useModal";
-import type { getTransactionRequest } from "../../types/transactions";
+import { DeleteTransaction } from "../Forms/DeleteTransaction";
 import { EditTransaction } from "../Forms/EditTransaction";
+import { ViewTransactionDetails } from "./ViewTransactionDetails";
 
 export function TransactionModal() {
     const { modalData, modalMode } = useModal();
     const transaction = modalData;
+    const id: number = transaction.id;
 
-    return (
-        <>
-            {modalMode == "view" || modalMode == null ? (
-                <ViewMode
+    switch (modalMode) {
+        case "edit":
+            return (
+                <EditTransaction
                     id={transaction.id}
                     name={transaction.name}
                     transactionCategory={transaction.transactionCategory}
@@ -17,8 +19,12 @@ export function TransactionModal() {
                     amount={transaction.amount}
                     recurring={transaction.recurring}
                 />
-            ) : (
-                <EditMode
+            );
+        case "delete":
+            return <DeleteTransaction id={id} />;
+        default:
+            return (
+                <ViewTransactionDetails
                     id={transaction.id}
                     name={transaction.name}
                     transactionCategory={transaction.transactionCategory}
@@ -26,32 +32,6 @@ export function TransactionModal() {
                     amount={transaction.amount}
                     recurring={transaction.recurring}
                 />
-            )}
-        </>
-    );
+            );
+    }
 }
-
-const ViewMode = (transaction: getTransactionRequest) => {
-    const { setModalMode } = useModal();
-    return (
-        <div onClick={() => setModalMode("edit")}>
-            {transaction.amount} VIEW
-        </div>
-    );
-};
-
-const EditMode = (transaction: getTransactionRequest) => {
-    const { setModalMode } = useModal();
-    return (
-        <div onClick={() => setModalMode("view")}>
-            <EditTransaction
-                id={transaction.id}
-                name={transaction.name}
-                transactionCategory={transaction.transactionCategory}
-                date={transaction.date}
-                amount={transaction.amount}
-                recurring={transaction.recurring}
-            />
-        </div>
-    );
-};

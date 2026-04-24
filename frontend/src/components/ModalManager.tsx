@@ -8,6 +8,8 @@ export function ModalManager(): JSX.Element | null {
     const { modalName, modalData, closeModal, modalMode } = useModal();
 
     if (!modalName) return null;
+    let title: string;
+    let description: string | undefined;
 
     switch (modalName) {
         case "create-transaction":
@@ -20,16 +22,25 @@ export function ModalManager(): JSX.Element | null {
                     form={<CreateTransaction />}
                 />
             );
-        case "view-transaction-details":
+        case "detailed-transaction":
+            switch (modalMode) {
+                case "edit":
+                    title = "Edit transaction";
+                    break;
+                case "delete":
+                    title = `Delete '${modalData?.name}'`;
+                    description =
+                        "Are you sure you want to delete this transaction? This action cannot be reversed, and all the data inside it will be removed forever.";
+                    break;
+                default:
+                    title = modalData?.name;
+            }
             return (
                 <Modal
                     isModalOpen={true}
                     onClose={closeModal}
-                    title={
-                        modalMode == "view" || modalMode == null
-                            ? modalData?.name
-                            : "Edit transaction"
-                    }
+                    title={title}
+                    description={description ? description : undefined}
                     form={<TransactionModal />}
                 />
             );
