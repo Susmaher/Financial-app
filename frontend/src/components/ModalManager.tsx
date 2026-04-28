@@ -3,6 +3,7 @@ import { useModal } from "../hooks/useModal";
 import { Modal } from "./Modal";
 import { CreateTransaction } from "./Forms/CreateTransaction";
 import { TransactionModal } from "./TransactionComponents/TransactionModal";
+import { CreateBudget } from "./Forms/CreateBudget";
 
 export function ModalManager(): JSX.Element | null {
     const { modalName, modalData, closeModal, modalMode } = useModal();
@@ -42,6 +43,17 @@ export function ModalManager(): JSX.Element | null {
                     title={title}
                     description={description ? description : undefined}
                     form={<TransactionModal />}
+                />
+            );
+        case "create-budget":
+            return (
+                <Modal
+                    isModalOpen={true}
+                    onClose={closeModal}
+                    title="Add New Budget"
+                    description="Choose a category to set a spending budget. These
+            categories can help you monitor spending."
+                    form={<CreateBudget />}
                 />
             );
         default:

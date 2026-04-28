@@ -1,0 +1,6 @@
+.budget-overview-container {
+    width: 428px;
+    height: fit-content;
+    background-color: var(--white);
+    border-radius: 12px;
+}
